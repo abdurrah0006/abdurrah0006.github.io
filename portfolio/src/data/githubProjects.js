@@ -8,6 +8,15 @@ function repositoryKey(url) {
   return url?.match(/^https:\/\/github\.com\/([^/]+\/[^/?#]+)\/?$/i)?.[1].toLowerCase();
 }
 
+function screenshotUrl(repo) {
+  if (!repo.default_branch) return undefined;
+
+  const name = encodeURIComponent(repo.name);
+  const branch = encodeURIComponent(repo.default_branch);
+  const revision = encodeURIComponent(repo.pushed_at ?? "");
+  return `https://raw.githubusercontent.com/${GITHUB_OWNER}/${name}/refs/heads/${branch}/.github/portfolio.jpg?v=${revision}`;
+}
+
 function websiteUrl(value) {
   if (typeof value !== "string") return undefined;
 
@@ -47,6 +56,7 @@ export function mergeGitHubProjects(repositories) {
       title: repo.name.replace(/[_-]+/g, " ").trim() || repo.name,
       category: "GitHub Repository",
       year: repo.created_at?.slice(0, 4),
+      image: screenshotUrl(repo),
       cardDescription: repo.description?.trim(),
       lastPushed: repo.pushed_at,
       features: [],

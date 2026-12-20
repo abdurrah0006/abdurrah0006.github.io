@@ -196,15 +196,21 @@ function Projects() {
 }
 
 function ProjectCard({ project, number }) {
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedImage, setFailedImage] = useState(null);
   const destination = project.githubOnly ? project.links.github : `/projects/${project.id}`;
   const description = project.cardDescription ?? project.preview?.description;
 
   return (
     <article className="project-card ui-card">
       <Link to={destination} className="project-card-media" tabIndex={-1} aria-hidden="true">
-        {project.image && !imageFailed ? (
-          <img src={project.image} alt="" loading="lazy" onError={() => setImageFailed(true)} />
+        {project.image && project.image !== failedImage ? (
+          <img
+            key={project.image}
+            src={project.image}
+            alt=""
+            loading="lazy"
+            onError={() => setFailedImage(project.image)}
+          />
         ) : (
           <span className="project-card-placeholder"><FiGithub /></span>
         )}

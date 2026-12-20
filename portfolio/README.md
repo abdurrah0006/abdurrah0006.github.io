@@ -37,5 +37,8 @@ Linked project cards use the repository description and last push date when
 available. Set the repository's Website field to show its live demo URL.
 
 Add the `portfolio` topic to a public repository to show it on the Projects
-page. New cards link to the repository. If the repository already has a case
-study, its card continues to link to that case study.
+page. New cards link to the repository and can show a screenshot from
+`.github/portfolio.jpg` on its default branch. Replace that file and push to
+refresh the screenshot. Edit the repository's Description field to update the
+card text. If the repository already has a case study, its card continues to
+link to that case study.
