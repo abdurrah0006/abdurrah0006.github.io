@@ -1,0 +1,96 @@
+.statement {
+  padding: var(--space-24) 0 var(--space-20);
+}
+
+.statement .section-index {
+  margin-bottom: var(--space-14);
+}
+
+.statement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--space-14) var(--space-16);
+  align-items: end;
+}
+
+/* Tier 1: the headline */
+.statement-title {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--line-solid);
+  letter-spacing: var(--display-tracking);
+}
+
+.statement-title {
+  font-weight: var(--display-weight);
+}
+
+.statement-side {
+  display: grid;
+  gap: var(--space-8);
+  padding-bottom: var(--space-2);
+}
+
+/* Tier 2: supporting paragraph, lighter in size and colour */
+.statement-lead {
+  max-width: 44ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lead);
+  line-height: var(--line-relaxed);
+}
+
+/* Tier 3: small tags */
+.statement-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.statement-pills li {
+  padding: var(--space-2) var(--space-3);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-subtle);
+  text-transform: uppercase;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.statement-pills li:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.statement-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: var(--line) solid currentColor;
+  color: var(--color-text);
+  font-weight: var(--control-weight);
+}
+
+.statement-link:hover svg {
+  transform: rotate(var(--angle-link-hover));
+}
+
+.statement-link svg {
+  transition: transform var(--transition-fast);
+}
+
+@media (max-width: 960px) {
+  .statement-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+}

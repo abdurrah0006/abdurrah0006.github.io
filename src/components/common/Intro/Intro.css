@@ -1,0 +1,85 @@
+.intro {
+  position: fixed;
+  z-index: var(--z-intro);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--color-background);
+  touch-action: none;
+  will-change: opacity;
+}
+
+.intro-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro-dial {
+  --dial-size: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--intro-dial-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro-engraving, .intro-trace, .intro-fill { position: absolute; }
+
+.intro-engraving, .intro-trace {
+  mask-image: conic-gradient(black var(--intro-trace, 0%), transparent 0);
+}
+
+.intro-engraving { inset: 0; }
+
+.intro-trace, .intro-fill {
+  border: var(--line) solid var(--color-accent);
+  border-radius: var(--radius-full);
+  opacity: var(--intro-ink, 1);
+}
+
+.intro-trace { inset: var(--dial-inset); border-color: var(--color-accent-border); }
+.intro-fill { inset: var(--dial-inset-inner); mask-image: conic-gradient(black var(--intro-fill, 0%), transparent 0); }
+
+.intro-progress, .intro-name { grid-area: 1 / 1; z-index: 1; }
+
+.intro-progress {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-control);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: var(--intro-counter-opacity, 0);
+}
+
+.intro-name {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-intro-name);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--line-display-tight);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-name em { color: var(--color-accent); }
+.intro[data-solid-name] .intro-name { opacity: var(--intro-name-opacity, 0); }
+.intro[data-simple] .intro-name { opacity: 1; }
+.intro[data-simple] .intro-engraving { mask-image: none; }
+.intro[data-simple] :is(.intro-trace, .intro-fill) { display: none; }
+
+.intro-skip {
+  position: absolute;
+  z-index: 2;
+  inset: auto max(var(--page-padding), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) auto;
+}
+

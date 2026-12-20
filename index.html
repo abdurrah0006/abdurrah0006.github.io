@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdur Rahman</title>
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="tech" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="description" content="Portfolio of Abdur Rahman, full-stack web developer and UI/UX designer in Ajman, UAE." />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" />
+    <script>
+      const root = document.documentElement;
+      root.dataset.mode = "light";
+      try {
+        if (localStorage.getItem("portfolio-mode") === "dark") root.dataset.mode = "dark";
+      } catch {}
+      root.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "reduced" : "full";
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

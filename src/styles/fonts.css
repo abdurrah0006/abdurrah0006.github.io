@@ -1,0 +1,5 @@
+﻿/* ThemeContext loads each design's real font families on demand. */
+html { font-synthesis: none; text-rendering: optimizeLegibility; }
+body { font-kerning: normal; }
+h1, h2, h3 { font-optical-sizing: auto; }
+button, input, textarea, select { font-family: inherit; }

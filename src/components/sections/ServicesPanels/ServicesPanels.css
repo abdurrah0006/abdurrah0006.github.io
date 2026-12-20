@@ -1,0 +1,174 @@
+.services {
+  padding: var(--space-24) 0;
+  background: var(--color-background-alt);
+}
+
+.services .section-index {
+  margin-bottom: var(--space-10);
+}
+
+.services-title {
+  max-width: 14ch;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--line-solid);
+  letter-spacing: var(--display-tracking);
+}
+
+.services-row {
+  display: flex;
+  gap: var(--space-3);
+  height: clamp(var(--measure-panel-min), 52vh, var(--measure-panel-max));
+  margin-top: var(--space-16);
+}
+
+.services-panel {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+  transition:
+    flex-grow var(--duration-entrance) var(--ease-out),
+    background var(--duration-state) var(--ease-standard),
+    color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard);
+}
+
+.services-panel.is-open {
+  flex-grow: 4.6;
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.services-trigger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.services-number {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+}
+
+.services-panel.is-open .services-number {
+  color: var(--color-accent-inverse);
+}
+
+.services-name {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  line-height: var(--line-display);
+  letter-spacing: var(--display-tracking);
+  /* collapsed panels read bottom-to-top */
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: flex-start;
+  transition: font-size var(--duration-expand) var(--ease-out);
+}
+
+.services-toggle { display: none; }
+
+.services-panel.is-open .services-name {
+  writing-mode: horizontal-tb;
+  transform: none;
+  font-size: var(--text-heading);
+}
+
+.services-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 var(--space-5);
+  opacity: 0;
+  transition:
+    max-height var(--duration-expand) var(--ease-out),
+    opacity var(--duration-state) var(--ease-standard),
+    padding var(--duration-expand) var(--ease-out);
+}
+
+.services-panel.is-open .services-body {
+  max-height: 14rem;
+  padding-bottom: var(--space-6);
+  opacity: 1;
+  transition-delay: var(--duration-expand-delay);
+}
+
+.services-body p {
+  max-width: 44ch;
+  color: var(--color-inverse-text);
+  font-size: var(--text-lead);
+  line-height: var(--line-normal);
+}
+
+.services-link {
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 860px), (hover: none) {
+  .services {
+    padding: var(--space-16) 0;
+  }
+
+  .services-row {
+    flex-direction: column;
+    height: auto;
+    margin-top: var(--space-10);
+  }
+
+  .services-panel,
+  .services-panel.is-open {
+    flex: none;
+  }
+
+  .services-trigger {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .services-toggle {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    transition: transform var(--transition-fast);
+  }
+
+  .services-trigger[aria-expanded="true"] .services-toggle { transform: rotate(45deg); }
+
+  .services-name,
+  .services-panel.is-open .services-name {
+    writing-mode: horizontal-tb;
+    transform: none;
+    align-self: auto;
+    font-size: var(--text-title);
+  }
+
+  .services-panel.is-open .services-body {
+    max-height: 12rem;
+  }
+}
+
+html[data-motion="reduced"] .services-panel,
+html[data-motion="reduced"] .services-body {
+  transition: none;
+}

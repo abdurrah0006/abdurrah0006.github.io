@@ -1,0 +1,43 @@
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--space-24) + var(--space-8)) 0 var(--space-16);
+}
+
+.not-found-code {
+  display: flex;
+  gap: 0.04em;
+  margin-bottom: var(--space-8);
+  color: transparent;
+  font-family: var(--font-primary);
+  font-size: var(--text-title);
+  font-weight: var(--control-weight);
+  line-height: 0.8;
+  letter-spacing: var(--display-tracking);
+  -webkit-text-stroke: var(--line-strong) var(--color-text);
+}
+
+.not-found-code span {
+  display: inline-block;
+  animation: not-found-bob var(--duration-ambient) var(--ease-fade) infinite;
+  animation-delay: calc(var(--i) * var(--duration-state));
+}
+
+/* the middle digit is solid, like a dial stuck on zero */
+.not-found-code span:nth-child(2) {
+  color: var(--color-accent);
+  -webkit-text-stroke: 0;
+}
+
+@keyframes not-found-bob {
+  50% {
+    transform: translateY(-0.06em);
+  }
+}
+
+.not-found-title {
+  max-width: 16ch;
+  margin: var(--space-4) 0 var(--space-6);
+}

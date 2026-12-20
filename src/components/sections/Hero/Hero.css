@@ -1,0 +1,90 @@
+.hero {
+  --dial-size: min(119vw, 115svh);
+  position: relative;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+  min-height: max(100svh, 24rem);
+  overflow: clip;
+}
+
+.hero > .dial {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.hero-intro {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: min(94%, 87rem);
+  padding-block: var(--space-14);
+  animation: hero-arrive var(--duration-reveal) var(--ease-out) both;
+}
+
+.hero-role {
+  margin-inline: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-subtle);
+  line-height: var(--line-normal);
+}
+
+.hero-name {
+  margin: .09em 0 .16em;
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: var(--display-weight);
+  font-optical-sizing: auto;
+  letter-spacing: var(--tracking-name);
+  line-height: var(--line-display-tight);
+}
+
+.hero-name em { color: var(--color-accent); font-weight: inherit; }
+
+.hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, var(--space-32))); justify-content: center; gap: var(--space-3); }
+
+.hero-foot {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--page-padding) max(var(--space-4), env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+}
+
+.hero-status::before {
+  display: inline-block;
+  width: .42em;
+  height: .42em;
+  margin-inline-end: .65em;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  content: "";
+  vertical-align: .18em;
+}
+
+.hero-foot .hero-spin-button { justify-self: end; padding-inline: 0; text-align: end; }
+
+@keyframes hero-arrive {
+  from { opacity: .48; translate: 0 var(--space-4); }
+}
+
+@media (max-width: 680px) {
+  .hero { --dial-size: min(119vw, 104svh); }
+  .hero-intro { width: min(94%, 32rem); }
+  .hero-name em { display: block; }
+  .hero-role { max-width: 29ch; }
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, var(--space-28))); }
+  .hero-foot { gap: var(--space-2); }
+}
+
+@media (max-height: 490px) and (orientation: landscape) {
+  .hero { --dial-size: 108svh; }
+  .hero-name em { display: inline; }
+}

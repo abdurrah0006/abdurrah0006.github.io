@@ -1,0 +1,40 @@
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html:has(.intro:not([data-phase="handoff"])) { scrollbar-color: transparent transparent; }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html { scrollbar-width: auto; scrollbar-color: auto; }
+  html::-webkit-scrollbar { width: var(--scrollbar-width); height: var(--scrollbar-width); }
+  html::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: var(--radius-full); }
+  html:has(.intro:not([data-phase="handoff"]))::-webkit-scrollbar-thumb { background: transparent; }
+  html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner { background: transparent; }
+  html::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-scroll-progress);
+  height: var(--line-strong);
+  pointer-events: none;
+  background: var(--color-accent);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  .scroll-progress {
+    animation: fill-scroll-progress var(--duration-scroll-driver) linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes fill-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

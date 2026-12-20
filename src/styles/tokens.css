@@ -1,0 +1,230 @@
+:root {
+  color-scheme: light;
+  --color-background: #f7f5f0;
+  --color-background-alt: #edeae3;
+  --color-surface: #fffdf8;
+  --color-text: #17140f;
+  --color-text-secondary: #4a443a;
+  --color-text-muted: #686154;
+  --color-border: #d2ccc0;
+  --color-accent: #a83b20;
+  --color-accent-inverse: #ff9a66;
+  --color-on-accent: #fffdf8;
+  --color-dust-warm: #e8a13a;
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 88%, var(--color-text));
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --color-accent-detail: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --color-inverse-text: color-mix(in srgb, var(--color-background) 78%, transparent);
+  --color-inverse-muted: color-mix(in srgb, var(--color-background) 64%, transparent);
+  --color-inverse-border: color-mix(in srgb, var(--color-background) 36%, transparent);
+  --color-surface-glass: color-mix(in srgb, var(--color-background) 92%, transparent);
+  --color-background-edge: color-mix(in srgb, var(--color-background) 74%, transparent);
+  --opacity-artwork: .44;
+  --color-overlay: color-mix(in srgb, var(--color-text) 38%, transparent);
+  --section-tint: color-mix(in srgb, var(--color-background-alt) 36%, transparent);
+
+  --font-primary: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  --display-weight: 400;
+  --weight-medium: 500;
+  --weight-strong: 700;
+  --weight-mark: 800;
+  --display-tracking: -0.035em;
+  --tracking-tight: -.05em;
+  --tracking-name: -.07em;
+  --tracking-label: .08em;
+  --tracking-subtle: .04em;
+  --mark-stroke: .05em;
+  --text-label: .8125rem;
+  --text-control: .875rem;
+  --text-base: 1rem;
+  --text-lead: 1.0625rem;
+  --text-title: clamp(1.25rem, 2.4vw, 1.9rem);
+  --text-heading: clamp(1.75rem, 3.8vw, 3.2rem);
+  --text-section: clamp(2.4rem, 6vw, 5.4rem);
+  --text-page: clamp(2.65rem, 7.1vw, 6.6rem);
+  --text-hero: clamp(3.65rem, min(14.8vw, 21svh), 14rem);
+  --text-signature: 15cqi;
+  --text-intro-name: min(var(--text-hero), calc(var(--intro-dial-size) * .135));
+  --text-logo: 1.625rem;
+  --line-normal: 1.5;
+  --line-solid: 1;
+  --line-relaxed: 1.65;
+  --line-display: 1.05;
+  --line-display-tight: .94;
+  --line-title: 1.1;
+
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-40: 10rem;
+  --space-panel: clamp(var(--space-4), 3vw, var(--space-10));
+  --space-section: clamp(var(--space-10), 7vw, var(--space-20));
+  --gap-columns: clamp(var(--space-6), 7vw, var(--space-24));
+
+  --container-width: 80rem;
+  --container-section: 75rem;
+  --measure-content: 68.75rem;
+  --measure-copy: 65ch;
+  --measure-summary: 42ch;
+  --measure-media: 40rem;
+  --measure-sidebar: 14.375rem;
+  --measure-preview-min: 15rem;
+  --measure-preview-max: 25rem;
+  --measure-timeline-label: 12.5rem;
+  --measure-row-label: 10.625rem;
+  --measure-row-label-narrow: 8.75rem;
+  --measure-resume-label: 11.875rem;
+  --measure-panel-min: 23.75rem;
+  --measure-panel-max: 32.5rem;
+  --measure-panel-min-tablet: 21.25rem;
+  --measure-panel-max-tablet: 27.5rem;
+  --intro-dial-size: min(76vw, 64svh, 42rem);
+  --page-padding: clamp(var(--space-6), 5vw, var(--space-16));
+  --page-padding-section: var(--space-8);
+  --header-height: clamp(3.75rem, 7vw, 4.5rem);
+  --control-weight: 600;
+  --control-height: 2.75rem;
+  --field-height: calc(var(--control-height) + var(--space-2));
+  --field-message-height: var(--space-40);
+  --icon-small: 1rem;
+  --icon-size: 1.125rem;
+  --icon-large: var(--space-6);
+  --dot-size: .3125rem;
+  --marker-size: var(--space-3);
+  --cursor-diameter: 9.75rem;
+  --scrollbar-width: .375rem;
+
+  --radius-control: .5rem;
+  --radius-surface: 1rem;
+  --radius-full: 999px;
+  --line: 1px;
+  --line-strong: 2px;
+  --focus-offset: var(--space-1);
+  --shadow-card: none;
+  --shadow-overlay: 0 var(--space-5) var(--space-12) calc(-1 * var(--space-8)) var(--color-overlay);
+  --shadow-focus: 0 0 0 var(--line-strong) var(--color-accent-soft);
+  --shadow-accent: 0 0 0 var(--space-1) var(--color-accent-soft);
+  --blur-surface: var(--space-3);
+
+  --dial-inset: 7%;
+  --dial-inset-inner: 9.1%;
+  --color-dial: color-mix(in srgb, var(--color-text-muted) 58%, transparent);
+  --color-dial-inner: color-mix(in srgb, var(--color-text-muted) 20%, transparent);
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-standard: ease;
+  --ease-fade: ease-in-out;
+  --ease-spin: cubic-bezier(.15, .72, .25, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-menu: 390ms;
+  --duration-state: 400ms;
+  --duration-expand: 550ms;
+  --duration-entrance: 800ms;
+  --duration-reveal: 1000ms;
+  --duration-index: 1200ms;
+  --duration-spin: 1400ms;
+  --duration-stagger: 70ms;
+  --duration-expand-delay: 150ms;
+  --duration-word-stagger: 55ms;
+  --duration-reduced: .01ms;
+  --duration-scroll-driver: 1ms;
+  --duration-dial-orbit: 104s;
+  --duration-cursor-orbit: 32s;
+  --duration-marquee: 36s;
+  --duration-ambient: 4s;
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-normal: var(--duration-normal) var(--ease-standard);
+  --transition-shift: var(--duration-normal) var(--ease-out);
+  --transition-expand: var(--duration-expand) var(--ease-out);
+  --transition-reveal: var(--duration-reveal) var(--ease-out);
+  --translate-hover: calc(-1 * var(--space-1));
+  --translate-reveal: var(--space-8);
+  --magnet-distance: 4;
+  --magnet-strength: .14;
+  --cursor-hover-rate: 8;
+  --cursor-trail-lag: 31;
+  --cursor-trail-limit: 17;
+  --preview-follow: .14;
+  --preview-lean: .06;
+  --preview-lean-limit: 12;
+  --angle-link-hover: 45deg;
+  --duration-intro-trace: 880ms;
+  --duration-intro-count-end: 3080ms;
+  --duration-intro-name-end: 3430ms;
+  --duration-intro-hold-end: 3890ms;
+  --duration-intro-dispersal-end: 4200ms;
+  --duration-intro-handoff: 580ms;
+  --duration-intro-skip: 280ms;
+  --duration-intro-still: 190ms;
+  --duration-intro-fade: 460ms;
+  --duration-intro-orbit: 88500ms;
+  --duration-intro-counter-fade: 125ms;
+  --duration-intro-counter-appear: 60ms;
+  --z-scroll-progress: 1120;
+  --z-sticky-content: 5;
+  --z-floating-preview: 60;
+  --z-intro: 1800;
+  --z-cursor: 2000;
+  --z-skip: 10000;
+  --z-navbar: 1100;
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --color-background: #151411;
+  --color-background-alt: #1e1c18;
+  --color-surface: #25221d;
+  --color-text: #f2ece0;
+  --color-text-secondary: #cfc7b5;
+  --color-text-muted: #ada393;
+  --color-border: #484138;
+  --color-accent: #ff9a66;
+  --color-accent-inverse: #a83b20;
+  --color-on-accent: #151411;
+  --color-dust-warm: #f3b95f;
+  --color-overlay: rgb(0 0 0 / .48);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root { --page-padding: var(--space-12); }
+}
+
+@media (max-width: 768px) {
+  :root { --page-padding-section: var(--space-5); }
+}
+
+@media (max-width: 639px) {
+  :root { --page-padding: var(--space-6); }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --text-page: clamp(2.6rem, 11vw, 4.2rem);
+    --text-hero: clamp(3.8rem, min(19vw, 15svh), 7.35rem);
+    --text-intro-name: min(var(--text-hero), calc(var(--intro-dial-size) * .12));
+  }
+}
+
+@media (max-width: 480px) {
+  :root { --page-padding-section: var(--space-4); }
+}
+
+@media (max-height: 490px) and (orientation: landscape) {
+  :root { --text-hero: clamp(3rem, min(17svh, 13vw), 6rem); }
+}

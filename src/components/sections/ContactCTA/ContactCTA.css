@@ -1,0 +1,121 @@
+.cta {
+  padding: var(--space-12) var(--space-4) 0;
+}
+
+.cta-panel {
+  --link-color: var(--color-background);
+  --link-hover: var(--color-accent-inverse);
+  padding: clamp(var(--space-10), 7vw, var(--space-24)) 0;
+  border-radius: var(--radius-surface);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.cta .section-index {
+  color: var(--color-inverse-muted);
+}
+
+.cta .section-index::after {
+  background: var(--color-inverse-border);
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-14) var(--space-12);
+  align-items: start;
+  margin-top: var(--space-12);
+}
+
+.cta-title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--line-display-tight);
+  letter-spacing: var(--display-tracking);
+}
+
+.cta .word-accent {
+  color: var(--color-accent-inverse);
+}
+
+.cta-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.cta-body p {
+  max-width: 44ch;
+  color: var(--color-inverse-text);
+  font-size: var(--text-lead);
+}
+
+.cta-links {
+  display: grid;
+  gap: var(--space-10);
+  align-self: end;
+  padding-bottom: var(--space-2);
+}
+
+.cta-status {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-inverse-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.cta-email {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 var(--line-strong);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  overflow-wrap: anywhere;
+  transition: background-size var(--duration-expand) var(--ease-out);
+}
+
+.cta-email:hover {
+  background-size: 100% var(--line-strong);
+}
+
+.cta-email.interactive-link { font-size: var(--text-title); font-weight: var(--display-weight); }
+
+.cta-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.cta-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: var(--line) solid var(--color-inverse-border);
+  transition:
+    border-color var(--transition-fast),
+    gap var(--transition-fast);
+}
+
+.cta-socials a:hover {
+  gap: var(--space-3);
+  border-color: var(--color-accent-inverse);
+}
+
+@media (max-width: 960px) {
+  .cta-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cta {
+    padding-inline: 0;
+  }
+}

@@ -1,0 +1,13 @@
+.mark {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: var(--weight-mark);
+  line-height: var(--line-solid);
+  letter-spacing: var(--display-tracking);
+  text-transform: none;
+  white-space: nowrap;
+  /* extra stroke on top of the bold weight, for a thicker design */
+  -webkit-text-stroke: var(--mark-stroke) currentColor;
+  paint-order: stroke fill;
+  font-synthesis: weight;
+}

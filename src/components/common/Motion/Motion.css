@@ -1,0 +1,103 @@
+/* Word-mask headings */
+.reveal-heading {
+  display: block;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.04em 0.14em;
+  margin: -0.06em -0.04em -0.14em;
+  vertical-align: top;
+}
+
+.word-inner {
+  display: inline-block;
+  transform: translateY(112%);
+  transition: transform var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(var(--i) * var(--duration-word-stagger));
+}
+
+.reveal-heading.is-in .word-inner {
+  transform: translateY(0);
+}
+
+.word-accent {
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+
+/* Section label + drawn rule */
+.section-index {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.section-index::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--line);
+  background: var(--color-border);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-index) var(--ease-out);
+}
+
+.section-index.is-in::after {
+  transform: scaleX(1);
+}
+
+/* Blocks that rise in */
+.rise {
+  opacity: 0;
+  translate: 0 var(--translate-reveal);
+  transition:
+    opacity var(--duration-entrance) var(--ease-out),
+    translate var(--duration-reveal) var(--ease-out);
+  transition-delay: calc(var(--rise-order, 0) * var(--duration-stagger));
+}
+
+.rise.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 600px) {
+  .section-index-note {
+    display: none;
+  }
+}
+
+html[data-motion="reduced"] .rise {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+html[data-motion="reduced"] .word-inner {
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+html[data-motion="reduced"] .section-index::after {
+  transform: scaleX(1);
+  transition: none;
+}
+
+.scroll-word { opacity: var(--wo, 1); }
+html[data-motion="reduced"] .scroll-word { opacity: 1; }

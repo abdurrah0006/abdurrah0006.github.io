@@ -1,0 +1,27 @@
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 var(--translate-reveal); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+html:not([data-motion="reduced"]) [data-reveal]:not(.is-revealed, :focus-within) {
+  opacity: 0;
+  translate: 0 var(--translate-reveal);
+}
+
+html:not([data-motion="reduced"]) [data-reveal].is-revealed:not(:focus-within) {
+  animation: reveal-in var(--transition-reveal) both;
+  animation-delay: calc(var(--reveal-order, 0) * var(--duration-stagger));
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is([data-magnetic], .button, .ui-link, .interactive-link, .statement-link) {
+    translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+    transition:
+      translate var(--transition-shift),
+      color var(--transition-fast),
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      background-size var(--transition-expand),
+      gap var(--transition-fast);
+  }
+}

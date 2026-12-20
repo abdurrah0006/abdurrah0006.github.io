@@ -1,0 +1,330 @@
+/*
+  Shared page system: every inner page is built from these pieces, so type,
+  spacing and hierarchy stay consistent across About, Projects, Experience,
+  Resume, Contact and project case studies.
+
+  Hierarchy, from loudest to quietest:
+    1. .ui-hero-title   page title, display type
+    2. .ui-h2           section titles
+    3. .ui-h3           card and row titles
+    4. .ui-lead / body  reading text
+    5. .ui-label        small mono labels
+*/
+
+/* ---------- Page hero ---------- */
+.ui-hero {
+  position: relative;
+  padding: calc(var(--space-16) + var(--space-10)) 0 var(--space-16);
+  overflow: hidden;
+}
+
+.ui-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    55% 70% at 85% 0%,
+    var(--color-accent-soft),
+    transparent 70%
+  );
+}
+
+.ui-label {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ui-hero-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--line) solid var(--color-border);
+}
+
+.ui-hero-title {
+  margin-top: var(--space-12);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-page);
+  font-weight: var(--display-weight);
+  line-height: var(--line-display-tight);
+  letter-spacing: var(--display-tracking);
+}
+
+.ui-hero-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-10) var(--space-14);
+  align-items: end;
+  margin-top: var(--space-16);
+}
+
+/* Second tier under the title: a short statement, set apart by a rule */
+.ui-kicker {
+  max-width: 24ch;
+  margin-bottom: var(--space-8);
+  padding-left: var(--space-5);
+  border-left: var(--line-strong) solid var(--color-accent);
+  color: var(--color-text);
+  font-size: var(--text-lead);
+  font-weight: var(--control-weight);
+  line-height: var(--line-title);
+  letter-spacing: var(--display-tracking);
+}
+
+.ui-lead {
+  max-width: 50ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-lead);
+  line-height: var(--line-relaxed);
+}
+
+.ui-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-8);
+}
+
+.ui-meta > div {
+  min-width: 0;
+  padding-top: var(--space-3);
+  border-top: var(--line) solid var(--color-border);
+}
+
+.ui-meta dt {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ui-meta dd {
+  margin-top: var(--space-1);
+  color: var(--color-text);
+  font-weight: var(--control-weight);
+  overflow-wrap: anywhere;
+}
+
+.ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-10);
+}
+
+/* Text that follows a heading always gets room to breathe */
+.ui-h2 + p,
+.ui-h3 + p,
+.ui-h2 + .ui-lead {
+  margin-top: var(--space-5);
+}
+
+/* ---------- Sections ---------- */
+.ui-page {
+  padding-bottom: var(--space-20);
+}
+
+.ui-section {
+  padding: var(--space-20) 0;
+}
+
+.ui-section-alt {
+  background: var(--color-background-alt);
+}
+
+.ui-section .section-index {
+  margin-bottom: var(--space-10);
+}
+
+.ui-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-14);
+}
+
+.ui-h2 {
+  max-width: 18ch;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--line-solid);
+  letter-spacing: var(--display-tracking);
+}
+
+.ui-h3 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  line-height: var(--line-title);
+  letter-spacing: var(--display-tracking);
+}
+
+/* ---------- Links, buttons, chips, cards ---------- */
+.ui-link, .interactive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--link-color, var(--color-text));
+  font-weight: var(--control-weight);
+}
+
+.interactive-link { font-size: var(--text-control); }
+.interactive-link svg { flex: none; width: var(--icon-small); height: var(--icon-small); }
+
+.ui-link {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--line) solid currentColor;
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.ui-link:hover { gap: var(--space-3); }
+:is(.ui-link, .interactive-link):is(:hover, :focus-visible) { color: var(--link-hover, var(--color-accent)); }
+
+.eyebrow {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.field-control {
+  min-height: var(--field-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.field-control:focus-within {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.field-control::placeholder, .field-control input::placeholder { color: var(--color-text-muted); }
+
+.ui-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ui-chips li,
+.ui-chip {
+  padding: var(--space-1) var(--space-3);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+}
+
+.ui-card {
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-normal);
+}
+
+/* Closing call to action used at the bottom of inner pages */
+.ui-cta {
+  --link-color: var(--color-background);
+  --link-hover: var(--color-accent-inverse);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: clamp(var(--space-8), 5vw, var(--space-16));
+  border-radius: var(--radius-surface);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.ui-cta .ui-label {
+  color: var(--color-inverse-muted);
+}
+
+.ui-cta h2 {
+  max-width: 16ch;
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  line-height: var(--line-solid);
+  letter-spacing: var(--display-tracking);
+}
+
+.ui-cta .word-accent {
+  color: var(--color-accent-inverse);
+}
+
+.ui-cta .ui-actions {
+  margin-top: 0;
+}
+
+@media (max-width: 860px) {
+  .ui-hero-foot {
+    margin-top: var(--space-10);
+  }
+
+  .ui-hero {
+    padding-top: calc(var(--space-24) + var(--space-4));
+    padding-bottom: var(--space-10);
+  }
+
+  .ui-hero-title {
+    margin-top: var(--space-8);
+  }
+
+  .ui-hero-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  .ui-section {
+    padding: var(--space-14) 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .ui-hero-top .ui-label:last-child {
+    display: none;
+  }
+
+  .ui-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ui-hero { padding: calc(var(--space-24) + var(--space-12)) 0 var(--space-16); background: var(--section-tint); }
+.ui-hero-title { font-size: var(--text-page); line-height: var(--line-display); font-weight: var(--display-weight); max-width: 18ch; }
+.ui-hero-foot { margin-top: var(--space-12); }
+.ui-label { font-family: var(--font-primary); font-size: var(--text-control); letter-spacing: 0; text-transform: none; }
+
+/* Section gutters follow the archived layout. Landing and footer gutters are independent. */
+main section:not(.hero, .inner-hero, .case-block) {
+  --container-width: var(--container-section);
+  --page-padding: var(--page-padding-section);
+}

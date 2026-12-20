@@ -1,0 +1,88 @@
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-8);
+  padding: var(--space-3);
+  border: var(--line) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-surface);
+}
+
+.marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  mask-image: linear-gradient(to right, transparent, black var(--space-8), black calc(100% - var(--space-8)), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-drift var(--duration-marquee) linear infinite paused;
+}
+
+.marquee-track[data-on-screen]:not([data-paused]) { animation-play-state: running; }
+
+.marquee-run {
+  display: flex;
+  justify-content: space-around;
+  min-width: 100cqw;
+}
+
+.marquee-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  letter-spacing: var(--display-tracking);
+  white-space: nowrap;
+}
+
+.marquee-line:nth-child(even) { color: var(--color-accent); font-style: italic; }
+
+.marquee-line::after {
+  width: var(--dot-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  content: "";
+}
+
+@keyframes marquee-drift { to { transform: translateX(-50%); } }
+
+@media (max-width: 680px) {
+  .marquee {
+    margin-block: var(--space-5);
+    padding: var(--space-1) 0;
+    border-inline: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .marquee-viewport {
+    mask-image: linear-gradient(to right, transparent, black var(--space-3), black calc(100% - var(--space-3)), transparent);
+  }
+
+  .marquee-line {
+    gap: var(--space-3);
+    padding-inline: var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .marquee .marquee-control {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport { mask-image: none; }
+  .marquee-track, .marquee .marquee-control { display: none; }
+  .marquee .marquee-copy { position: static; width: auto; height: auto; margin: 0; clip-path: none; white-space: normal; text-align: center; }
+}
+

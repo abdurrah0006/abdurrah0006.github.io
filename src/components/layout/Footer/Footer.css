@@ -1,0 +1,149 @@
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 75svh;
+  padding-block: var(--space-8) max(var(--space-8), env(safe-area-inset-bottom, 0px));
+}
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  container-type: inline-size;
+}
+
+.footer-directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-8) var(--gap-columns);
+  padding-block-end: var(--space-3);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.footer-email { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.footer-links .interactive-link { min-height: var(--control-height); min-width: var(--control-height); }
+.footer-contact { grid-template-columns: repeat(2, max-content); }
+
+.footer-profile {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.footer-profile h2 {
+  font: var(--weight-strong) var(--text-heading) / var(--line-display) var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+
+.footer-profile h2 span { color: var(--color-accent); }
+.footer-role { font-weight: var(--weight-strong); }
+
+.footer-bio {
+  max-width: var(--measure-summary);
+  color: var(--color-text-secondary);
+  line-height: var(--line-relaxed);
+  text-wrap: pretty;
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label);
+}
+
+.footer-status::before {
+  content: "";
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.footer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-self: end;
+}
+
+.footer-artwork {
+  position: relative;
+  display: grid;
+  grid-template-areas: "dial";
+  align-items: end;
+  min-block-size: min(50cqi, 24svh);
+}
+
+.footer-visual {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: clip;
+}
+
+.footer-visual > .dial {
+  --dial-size: min(100cqi, 200cqb, max(var(--measure-panel-min), 72svh));
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.footer-signature {
+  position: relative;
+  z-index: 1;
+  grid-area: dial;
+  min-width: 0;
+  font: var(--display-weight) var(--footer-wordmark-size, var(--text-signature)) / var(--line-display-tight) var(--font-display);
+  font-optical-sizing: none;
+  letter-spacing: var(--tracking-name);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.footer-signature > span { display: inline-block; }
+.footer-signature em { color: var(--color-accent); }
+
+@container (max-width: 48rem) {
+  .footer-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-profile { grid-column: 1 / -1; }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+
+@container (max-width: 32rem) {
+  .footer-directory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block-end: var(--space-5);
+  }
+
+  .footer-role {
+    margin-inline-end: max(0px, calc(var(--navbar-gutter) - var(--page-padding)));
+    text-wrap: balance;
+  }
+}

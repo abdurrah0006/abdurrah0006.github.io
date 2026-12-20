@@ -1,0 +1,30 @@
+.dial {
+  width: var(--dial-size);
+  aspect-ratio: 1;
+  position: relative;
+  pointer-events: none;
+}
+
+.dial-spin { position: absolute; inset: 0; will-change: transform; }
+
+.dial-track {
+  position: absolute;
+  inset: var(--dial-inset);
+  border: var(--line) solid var(--color-dial);
+  border-radius: var(--radius-full);
+}
+
+.dial-track-inner {
+  inset: var(--dial-inset-inner);
+  border-color: var(--color-dial-inner);
+}
+
+.dial[data-still] .dial-spin { will-change: auto; }
+.dial[data-still] .orbit-pattern { animation: none; }
+
+.dial[data-variant="projects"] .dial-track-inner,
+.dial[data-variant="resume"] .dial-track-inner { border-style: dashed; }
+
+.dial[data-variant="experience"] .dial-spin { transform: rotate(55deg); }
+.dial[data-variant="contact"] .dial-spin { transform: rotate(-36deg); }
+.dial[data-variant="about"] .dial-spin { transform: rotate(24deg); }

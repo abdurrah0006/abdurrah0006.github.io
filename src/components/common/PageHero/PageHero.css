@@ -1,0 +1,59 @@
+.ui-hero.inner-hero,
+.contact-hero.inner-hero,
+.not-found.inner-hero {
+  position: relative;
+  isolation: auto;
+  min-height: clamp(29rem, 84svh, 52rem);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(var(--space-28), 15svh, var(--space-40)) clamp(var(--space-12), 8svh, var(--space-24));
+  overflow: clip;
+  background: transparent;
+}
+
+.ui-hero.inner-hero::before { display: none; }
+
+.inner-hero > .container { position: relative; z-index: 1; }
+
+.inner-hero-art {
+  --dial-size: min(65vw, 93svh, 54rem);
+  --art-x: 82%;
+  --art-y: 54%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.inner-hero-art > .dial {
+  position: absolute;
+  top: var(--art-y);
+  left: var(--art-x);
+  translate: -50% -50%;
+  opacity: .72;
+}
+
+.inner-hero-art:has([data-variant="projects"]) { --art-x: 89%; --art-y: 70%; --dial-size: min(74vw, 110svh); }
+.inner-hero-art:has([data-variant="experience"]) { --art-x: 77%; --art-y: 39%; --dial-size: min(61vw, 85svh); }
+.inner-hero-art:has([data-variant="resume"]) { --art-x: 92%; --art-y: 44%; }
+.inner-hero-art:has([data-variant="contact"]) { --art-x: 77%; --art-y: 65%; --dial-size: min(67vw, 94svh); }
+.inner-hero-art:has([data-variant="project"]) { --art-x: 92%; --art-y: 71%; --dial-size: min(67vw, 96svh); }
+
+.inner-hero .ui-hero-top { border-bottom-color: var(--color-border); }
+
+.inner-hero .ui-hero-title,
+.inner-hero .not-found-title {
+  font-size: var(--text-page);
+  line-height: var(--line-display-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.inner-hero .ui-hero-foot { gap: clamp(var(--space-6), 4vw, var(--space-14)); }
+.inner-hero .ui-meta { align-self: end; }
+.inner-hero .ui-meta > div { border-top-color: var(--color-border); }
+.inner-hero .ui-link { min-height: var(--control-height); }
+
+@media (max-width: 700px) {
+  .inner-hero-art:has(.dial) { --art-x: 82%; --art-y: 41%; --dial-size: min(103vw, 72svh); }
+  .inner-hero-art > .dial { opacity: .48; }
+}
