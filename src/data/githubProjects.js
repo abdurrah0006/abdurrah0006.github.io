@@ -37,7 +37,7 @@ export function mergeGitHubProjects(repositories) {
 
   const caseStudies = projectsData.map((project) => {
     const repo = reposByName.get(repositoryKey(project.links.github));
-    if (!repo) return project;
+    if (!repo || project.portfolioOnly) return project;
 
     return {
       ...project,

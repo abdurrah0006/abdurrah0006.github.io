@@ -1,67 +1,5 @@
 const projectsData = [
   {
-    "id": "nivora-watt",
-    "repo": "nivora-watt",
-    "title": "NivoraWatt",
-    "category": "Energy Monitoring Application",
-    "year": "2026",
-    "role": "Full-Stack Developer",
-    "featured": true,
-    "image": "/images/cases/nivora-watt/cover.webp",
-    "preview": {
-      "description": "NivoraWatt identifies unusual electricity use across buildings and estimates potential monthly savings in AED."
-    },
-    "overview": {
-      "title": "Overview",
-      "description": "NivoraWatt identifies unusual electricity use across buildings and estimates potential monthly savings in AED."
-    },
-    "problem": {
-      "title": "The problem",
-      "description": "A facilities team can see total electricity use without knowing which rooms are consuming energy after hours."
-    },
-    "solution": {
-      "title": "The solution",
-      "description": "The dashboard leads from overall usage to individual buildings and rooms. The waste finder compares activity with schedules and presents potential savings."
-    },
-    "development": {
-      "title": "How it works",
-      "description": "React and Recharts visualise time-series data. The Express API calculates usage and estimates from stored readings, tariffs and schedules."
-    },
-    "features": [
-      "Building comparisons",
-      "After-hours waste detection",
-      "Consumption charts",
-      "AED savings estimates",
-      "Recommendations"
-    ],
-    "technologies": [
-      "React",
-      "Recharts",
-      "Express",
-      "Node.js",
-      "MongoDB"
-    ],
-    "challenges": [
-      {
-        "title": "Interpreting a spike in context",
-        "description": "An occupied room and an empty room can have identical readings. The occupancy schedule and campus time zone affect how that reading should be interpreted."
-      }
-    ],
-    "learnings": [
-      "I learned to show the assumptions behind savings estimates so a facilities team can check the numbers before acting."
-    ],
-    "screenshots": [
-      "/images/cases/nivora-watt/view-1.webp",
-      "/images/cases/nivora-watt/view-2.webp",
-      "/images/cases/nivora-watt/view-3.webp"
-    ],
-    "links": {
-      "live": "https://abdurrah0006.github.io/nivora-watt/",
-      "github": "https://github.com/abdurrah0006/nivora-watt",
-      "api": "https://campuswatt-alno.onrender.com/api/health"
-    }
-  },
-  {
     "id": "civil-card",
     "repo": "civil-card",
     "title": "CivilCard",
@@ -307,6 +245,69 @@ const projectsData = [
     }
   },
   {
+    "id": "pet-connect",
+    "repo": "pet-connect",
+    "title": "PetConnect",
+    "category": "Social Web Application",
+    "year": "2026",
+    "role": "Full-Stack Developer",
+    "featured": true,
+    "image": "/images/cases/pet-connect/cover.webp",
+    "preview": {
+      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners."
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners. The project began as a social web application for CodeAlpha."
+    },
+    "problem": {
+      "title": "The problem",
+      "description": "A feed needs to connect an image with the person who shared it, even after they change their profile."
+    },
+    "solution": {
+      "title": "The solution",
+      "description": "Each post links to its author. Profile pages bring together an owner’s posts, avatar and follower relationships."
+    },
+    "development": {
+      "title": "How it works",
+      "description": "I used browser modules for the feed and profile screens and Express routes for posts, comments, uploads and account access."
+    },
+    "features": [
+      "Owner profiles",
+      "Photo posts",
+      "Comments",
+      "Followers",
+      "Avatar uploads"
+    ],
+    "technologies": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Multer"
+    ],
+    "challenges": [
+      {
+        "title": "Keeping profile images visible",
+        "description": "Moving the API to another host changes where uploaded images live. I resolved media paths against the API origin."
+      }
+    ],
+    "learnings": [
+      "I learned to treat the identity of a post, its author and the location of its media as separate concerns."
+    ],
+    "screenshots": [
+      "/images/cases/pet-connect/view-1.webp",
+      "/images/cases/pet-connect/view-2.webp"
+    ],
+    "links": {
+      "live": "https://abdurrah0006.github.io/pet-connect/",
+      "github": "https://github.com/abdurrah0006/pet-connect",
+      "api": "https://pet-connect-api.onrender.com/api/health"
+    }
+  },
+  {
     "id": "portfolio",
     "repo": "abdurrah0006.github.io",
     "title": "Abdur Rahman Portfolio",
@@ -361,69 +362,6 @@ const projectsData = [
     "links": {
       "live": "https://abdurrah0006.github.io/",
       "github": "https://github.com/abdurrah0006/abdurrah0006.github.io"
-    }
-  },
-  {
-    "id": "pet-connect",
-    "repo": "pet-connect",
-    "title": "PetConnect",
-    "category": "Social Web Application",
-    "year": "2026",
-    "role": "Full-Stack Developer",
-    "featured": false,
-    "image": "/images/cases/pet-connect/cover.webp",
-    "preview": {
-      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners."
-    },
-    "overview": {
-      "title": "Overview",
-      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners. The project began as a social web application for CodeAlpha."
-    },
-    "problem": {
-      "title": "The problem",
-      "description": "A feed needs to connect an image with the person who shared it, even after they change their profile."
-    },
-    "solution": {
-      "title": "The solution",
-      "description": "Each post links to its author. Profile pages bring together an owner’s posts, avatar and follower relationships."
-    },
-    "development": {
-      "title": "How it works",
-      "description": "I used browser modules for the feed and profile screens and Express routes for posts, comments, uploads and account access."
-    },
-    "features": [
-      "Owner profiles",
-      "Photo posts",
-      "Comments",
-      "Followers",
-      "Avatar uploads"
-    ],
-    "technologies": [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Multer"
-    ],
-    "challenges": [
-      {
-        "title": "Keeping profile images visible",
-        "description": "Moving the API to another host changes where uploaded images live. I resolved media paths against the API origin."
-      }
-    ],
-    "learnings": [
-      "I learned to treat the identity of a post, its author and the location of its media as separate concerns."
-    ],
-    "screenshots": [
-      "/images/cases/pet-connect/view-1.webp",
-      "/images/cases/pet-connect/view-2.webp"
-    ],
-    "links": {
-      "live": "https://abdurrah0006.github.io/pet-connect/",
-      "github": "https://github.com/abdurrah0006/pet-connect",
-      "api": "https://pet-connect-api.onrender.com/api/health"
     }
   },
   {
@@ -675,8 +613,70 @@ const projectsData = [
     }
   },
   {
+    "id": "nivora-watt",
+    "repo": "NivoraWatt",
+    "title": "NivoraWatt",
+    "category": "Energy Monitoring Application",
+    "year": "2026",
+    "role": "Full-Stack Developer",
+    "featured": false,
+    "image": "/images/cases/nivora-watt/cover.webp",
+    "preview": {
+      "description": "NivoraWatt identifies unusual electricity use across buildings and estimates potential monthly savings in AED."
+    },
+    "overview": {
+      "title": "Overview",
+      "description": "NivoraWatt identifies unusual electricity use across buildings and estimates potential monthly savings in AED."
+    },
+    "problem": {
+      "title": "The problem",
+      "description": "A facilities team can see total electricity use without knowing which rooms are consuming energy after hours."
+    },
+    "solution": {
+      "title": "The solution",
+      "description": "The dashboard leads from overall usage to individual buildings and rooms. The waste finder compares activity with schedules and presents potential savings."
+    },
+    "development": {
+      "title": "How it works",
+      "description": "React and Recharts visualise time-series data. The Express API calculates usage and estimates from stored readings, tariffs and schedules."
+    },
+    "features": [
+      "Building comparisons",
+      "After-hours waste detection",
+      "Consumption charts",
+      "AED savings estimates",
+      "Recommendations"
+    ],
+    "technologies": [
+      "React",
+      "Recharts",
+      "Express",
+      "Node.js",
+      "MongoDB"
+    ],
+    "challenges": [
+      {
+        "title": "Interpreting a spike in context",
+        "description": "An occupied room and an empty room can have identical readings. The occupancy schedule and campus time zone affect how that reading should be interpreted."
+      }
+    ],
+    "learnings": [
+      "I learned to show the assumptions behind savings estimates so a facilities team can check the numbers before acting."
+    ],
+    "screenshots": [
+      "/images/cases/nivora-watt/view-1.webp",
+      "/images/cases/nivora-watt/view-2.webp",
+      "/images/cases/nivora-watt/view-3.webp"
+    ],
+    "links": {
+      "live": "https://nivorawatt-app.vercel.app/",
+      "github": "https://github.com/abdurrah0006/NivoraWatt"
+    },
+    "portfolioOnly": true
+  },
+  {
     "id": "nivora-watt-site",
-    "repo": "nivora-watt-site",
+    "repo": "NivoraWattSite",
     "title": "NivoraWatt Website",
     "category": "Product Website",
     "year": "2026",
@@ -725,9 +725,10 @@ const projectsData = [
     ],
     "screenshots": [],
     "links": {
-      "live": "https://abdurrah0006.github.io/nivora-watt-site/",
-      "github": "https://github.com/abdurrah0006/nivora-watt-site"
-    }
+      "live": "https://nivorawatt.vercel.app/",
+      "github": "https://github.com/abdurrah0006/NivoraWattSite"
+    },
+    "portfolioOnly": true
   },
   {
     "id": "asia-tour",
