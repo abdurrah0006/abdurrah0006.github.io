@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 import { RevealHeading, SectionIndex } from "../../common/Motion/Motion";
+import ProjectLastPushed from "../../common/ProjectLastPushed";
+import useGitHubProjects from "../../../hooks/useGitHubProjects";
 import useMediaQuery from "../../../hooks/useMediaQuery";
-import projectsData from "../../../data/projectsData";
 import profileData from "../../../data/profileData";
 import pagesData from "../../../data/pagesData";
 import "./ProjectsPreview.css";
@@ -12,7 +13,7 @@ const { home } = profileData;
 const FALLBACK_IMAGE = pagesData.projects.imageFallback;
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function pickSelected() {
+function pickSelected(projectsData) {
   const byId = new Map(projectsData.map((project) => [project.id, project]));
   const picked = home.selectedProjects.map((id) => byId.get(id)).filter(Boolean);
   return picked.length ? picked : projectsData.filter((project) => project.featured);
@@ -28,10 +29,11 @@ const onImageError = (event) => {
 // Touch screens have no hover, so tapping a title opens it inline instead.
 function ProjectsPreview() {
   const fine = useMediaQuery("(hover: hover) and (pointer: fine)");
-  const selected = useMemo(pickSelected, []);
+  const { caseStudies } = useGitHubProjects();
+  const selected = useMemo(() => pickSelected(caseStudies), [caseStudies]);
   const more = useMemo(
-    () => projectsData.filter((project) => !selected.includes(project)).slice(0, home.moreProjectsCount),
-    [selected]
+    () => caseStudies.filter((project) => !selected.includes(project)).slice(0, home.moreProjectsCount),
+    [caseStudies, selected]
   );
 
   const [active, setActive] = useState(null); // hovered row (mouse)
@@ -144,7 +146,8 @@ function ProjectsPreview() {
 
                 <div className="feature-detail" id={`feature-${project.id}`}>
                   <div>
-                    <p>{project.preview.description}</p>
+                    <p>{project.cardDescription ?? project.preview.description}</p>
+                    <ProjectLastPushed timestamp={project.lastPushed} />
                     <ul className="ui-chips">
                       {project.technologies.slice(0, 5).map((technology) => (
                         <li key={technology}>{technology}</li>
@@ -224,7 +227,8 @@ function ProjectsPreview() {
 
                 <div className="work-row-body" id={`work-row-${project.id}`}>
                   <div>
-                    <p>{project.preview.description}</p>
+                    <p>{project.cardDescription ?? project.preview.description}</p>
+                    <ProjectLastPushed timestamp={project.lastPushed} />
                     <div className="work-row-links">
                       <Link to={`/projects/${project.id}`} className="ui-link">
                         View project

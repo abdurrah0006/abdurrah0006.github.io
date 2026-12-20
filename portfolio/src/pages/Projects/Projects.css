@@ -116,6 +116,15 @@
   transform: scale(1.06);
 }
 
+.project-card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  font-size: var(--space-10);
+}
+
 .project-card-number {
   position: absolute;
   top: var(--space-3);
@@ -148,6 +157,10 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.project-card-title h2 {
+  overflow-wrap: anywhere;
 }
 
 .project-card-title svg {

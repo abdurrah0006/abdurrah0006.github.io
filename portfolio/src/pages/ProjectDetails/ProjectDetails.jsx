@@ -4,6 +4,7 @@ import { FiArrowLeft, FiArrowUpRight, FiGithub } from "react-icons/fi";
 import PageHero from "../../components/common/PageHero/PageHero";
 import projectsData from "../../data/projectsData";
 import pagesData from "../../data/pagesData";
+import useGitHubProjects from "../../hooks/useGitHubProjects";
 import "./ProjectDetails.css";
 
 const copy = pagesData.projectDetails;
@@ -42,8 +43,10 @@ function buildSections(project) {
 
 function ProjectDetails() {
   const { projectId } = useParams();
+  const { caseStudies } = useGitHubProjects();
   const index = projectsData.findIndex((item) => item.id === projectId);
   const project = projectsData[index];
+  const links = caseStudies[index]?.links;
   const next = projectsData[(index + 1) % projectsData.length];
 
   const sections = useMemo(() => (project ? buildSections(project) : []), [project]);
@@ -175,8 +178,8 @@ function ProjectDetails() {
           { label: "Stack", value: `${project.technologies.length} technologies` }
         ]}
       >
-        {isWebUrl(project.links?.live) ? (
-          <a className="ui-btn" href={project.links.live} target="_blank" rel="noreferrer">
+        {isWebUrl(links?.live) ? (
+          <a className="ui-btn" href={links.live} target="_blank" rel="noreferrer">
             {copy.live}
             <FiArrowUpRight />
           </a>
@@ -186,8 +189,8 @@ function ProjectDetails() {
           </p>
         )}
 
-        {project.links?.github ? (
-          <a className="ui-link" href={project.links.github} target="_blank" rel="noreferrer">
+        {links?.github ? (
+          <a className="ui-link" href={links.github} target="_blank" rel="noreferrer">
             <FiGithub />
             {copy.github}
           </a>
