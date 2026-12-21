@@ -7,7 +7,6 @@ export default {
   "mrbean-cafe": "mr-bean-cafe",
   "teelab": "tee-lab",
   "civilcard-deployed": "civil-card",
-  "portfolio-side": "portfolio-classic",
   "bootstrap-techstartup": "mini-projects",
   "visionary-labs": "visionary-labs-ui",
   "project-pulse": "project-pulse-ui",

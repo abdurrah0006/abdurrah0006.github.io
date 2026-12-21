@@ -791,63 +791,6 @@ const projectsData = [
     }
   },
   {
-    "id": "portfolio-classic",
-    "repo": "portfolio-classic",
-    "title": "Classic Portfolio",
-    "category": "Portfolio Website",
-    "year": "2026",
-    "role": "Web Developer",
-    "featured": false,
-    "image": "/images/cases/portfolio-classic/cover.webp",
-    "preview": {
-      "description": "An early personal portfolio combining services, projects, development tools and contact details on a single page."
-    },
-    "overview": {
-      "title": "Overview",
-      "description": "An early personal portfolio combining services, projects, development tools and contact details on a single page."
-    },
-    "problem": {
-      "title": "The problem",
-      "description": "Different kinds of work competed for attention in one long page."
-    },
-    "solution": {
-      "title": "The solution",
-      "description": "The site groups work into sections with distinct typography, project previews and links to the developer’s profile."
-    },
-    "development": {
-      "title": "How it works",
-      "description": "I built the layout with HTML, separate stylesheets and JavaScript files for individual sections."
-    },
-    "features": [
-      "Profile introduction",
-      "Services",
-      "Tool list",
-      "Project previews",
-      "Contact links"
-    ],
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "challenges": [
-      {
-        "title": "Maintaining a multi-section page",
-        "description": "Nested assets and missing icons made the original deployment fragile. Resolving them from the published page keeps the layout portable."
-      }
-    ],
-    "learnings": [
-      "I learned to test a static website from the address a visitor will use, including its subdirectory."
-    ],
-    "screenshots": [
-      "/images/cases/portfolio-classic/view-1.webp"
-    ],
-    "links": {
-      "live": "https://abdurrah0006.github.io/portfolio-classic/",
-      "github": "https://github.com/abdurrah0006/portfolio-classic"
-    }
-  },
-  {
     "id": "portfolio-simple",
     "repo": "portfolio-simple",
     "title": "Simple Portfolio",
