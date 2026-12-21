@@ -13,7 +13,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "CivilCard is a trading card storefront with a 17-card catalogue, an interactive viewer and a checkout demo. I developed the original storefront during my CodeAlpha internship. Demo orders do not charge a payment method."
+      "description": "CivilCard is a trading card storefront with a 17-card catalogue, an interactive viewer and a checkout demo. I developed the original storefront during my CodeAlpha internship. Demo orders do not charge a payment method. Demo accounts and orders are saved in MongoDB Atlas. Use fictional details at checkout."
     },
     "problem": {
       "title": "The problem",
@@ -135,7 +135,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "Mini CRM tracks leads, notes and follow-ups with a dashboard for reviewing the sales pipeline. The public demo uses temporary data that resets when the server restarts."
+      "description": "Mini CRM tracks leads, notes and follow-ups with a dashboard for reviewing the sales pipeline. The dashboard uses a private administrator login. Lead records and follow-ups are saved in MongoDB Atlas."
     },
     "problem": {
       "title": "The problem",
@@ -198,7 +198,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "Messenger Chat brings private conversations, group messages and notifications into one real-time inbox. The public demo uses temporary data that resets when the server restarts."
+      "description": "Messenger Chat brings private conversations, group messages and notifications into one real-time inbox. Messages are stored across restarts. Keep conversations fictional and avoid sharing personal information."
     },
     "problem": {
       "title": "The problem",
@@ -260,7 +260,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners. The project began as a social web application for CodeAlpha."
+      "description": "PetConnect gives pet owners a place to share photos, discuss posts and follow other owners. The project began as a social web application for CodeAlpha. Accounts, posts and comments are saved across restarts. Uploaded files can expire, so use sample photos only."
     },
     "problem": {
       "title": "The problem",
@@ -382,7 +382,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "Task Manager is a shared project board with drag-and-drop tasks, comments and live notifications. The public demo uses temporary data that resets when the server restarts."
+      "description": "Task Manager is a shared project board with drag-and-drop tasks, comments and live notifications. Boards, assignments and comments are saved in MongoDB Atlas. Use sample tasks when trying the demo."
     },
     "problem": {
       "title": "The problem",
@@ -444,7 +444,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "Blogify lets writers publish illustrated posts and readers find articles, profiles and discussions. The public demo uses temporary data that resets when the server restarts."
+      "description": "Blogify lets writers publish illustrated posts and readers find articles, profiles and discussions. Posts are saved across restarts. Use sample content and keep a separate copy of any uploaded images."
     },
     "problem": {
       "title": "The problem",
@@ -507,7 +507,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "A small MERN application demonstrating registration, login, protected navigation and sign-out. The public demo uses temporary data that resets when the server restarts."
+      "description": "A small MERN application demonstrating registration, login, protected navigation and sign-out. Accounts persist across restarts. Use fictional details and a password unique to this demo."
     },
     "problem": {
       "title": "The problem",
@@ -568,7 +568,7 @@ const projectsData = [
     },
     "overview": {
       "title": "Overview",
-      "description": "A responsive café website with a menu, gallery, reviews and reservation screens. The customer site uses local menu content. Its server includes additional administration endpoints."
+      "description": "A responsive café website with a menu, gallery, reviews and reservation screens. The customer site uses local menu content. Its server includes additional administration endpoints. The API saves reservation and contact records in MongoDB Atlas. Use fictional information when testing."
     },
     "problem": {
       "title": "The problem",
