@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="label">
+  <title id="label">Project preview unavailable</title>
+  <rect width="1200" height="750" fill="#f7f5f0"/>
+  <g fill="none" stroke="#9e4026" stroke-width="4">
+    <rect x="513" y="258" width="174" height="125" rx="12"/>
+    <path d="M513 290h174m-115 23-20 21 20 21m56-42 20 21-20 21m-21-47-14 53"/>
+  </g>
+  <text x="600" y="459" fill="#332d28" font-size="40" font-family="Georgia,serif" text-anchor="middle">Preview unavailable</text>
+</svg>

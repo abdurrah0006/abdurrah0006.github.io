@@ -53,7 +53,9 @@ const projectsData = [
     "learnings": [
       "I learned to compute totals and check stock together on the server, including when a shopper retries checkout."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/civil-card/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/civil-card/",
       "github": "https://github.com/abdurrah0006/civil-card",
@@ -358,7 +360,9 @@ const projectsData = [
     "learnings": [
       "I learned to test a portfolio as a set of connected paths, from the first thumbnail to the running application."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/portfolio/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/",
       "github": "https://github.com/abdurrah0006/abdurrah0006.github.io"
@@ -835,7 +839,9 @@ const projectsData = [
     "learnings": [
       "I learned to test a static website from the address a visitor will use, including its subdirectory."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/portfolio-classic/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/portfolio-classic/",
       "github": "https://github.com/abdurrah0006/portfolio-classic"
@@ -947,7 +953,9 @@ const projectsData = [
     "learnings": [
       "I learned to give visitors a direct path to the projects whether or not the 3D scene has loaded."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/portfolio-3d/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/portfolio-3d/",
       "github": "https://github.com/abdurrah0006/portfolio-3d"
@@ -1292,7 +1300,9 @@ const projectsData = [
     "learnings": [
       "I learned how persistent records differ from the in-memory state of a stack and how to make those differences visible."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/python-school-projects/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/python-school-projects/",
       "github": "https://github.com/abdurrah0006/python-school-projects"
@@ -1462,7 +1472,9 @@ const projectsData = [
     "learnings": [
       "I learned to pair each featured project with a concrete reason to open it."
     ],
-    "screenshots": [],
+    "screenshots": [
+      "/images/cases/github-profile/view-1.webp"
+    ],
     "links": {
       "live": "https://abdurrah0006.github.io/abdurrah0006/",
       "github": "https://github.com/abdurrah0006/abdurrah0006"

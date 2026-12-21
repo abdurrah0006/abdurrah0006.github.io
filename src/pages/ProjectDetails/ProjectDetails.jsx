@@ -23,8 +23,8 @@ function isWebUrl(value) {
 }
 
 const onImageError = (event) => {
-  event.currentTarget.onerror = null;
-  event.currentTarget.src = FALLBACK;
+  const image = event.currentTarget;
+  if (image.getAttribute("src") !== FALLBACK) image.src = FALLBACK;
 };
 
 // The case-study sections that exist for this project, in reading order.
@@ -228,7 +228,7 @@ function ProjectDetails() {
       <section className="case-cover-section">
         <div className="container">
           <figure className="case-cover">
-            <img src={project.image} alt={`${project.title} preview`} onError={onImageError} />
+            <img key={project.image} src={project.image} alt={`${project.title} preview`} onError={onImageError} />
           </figure>
         </div>
       </section>

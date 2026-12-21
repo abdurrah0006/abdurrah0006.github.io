@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Validate case studies and screenshots
+        run: npm run check:projects
       - name: Build frontend
         working-directory: '.'
         run: |
